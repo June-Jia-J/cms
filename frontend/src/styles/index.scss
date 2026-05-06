@@ -1,0 +1,303 @@
+// ============================================
+// Design System - CSS Variables
+// ============================================
+
+:root {
+  // 主题色彩
+  --primary-color: #2d8cf0;
+  --primary-light: #57a3f3;
+  --primary-dark: #2469c7;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --danger-color: #f5222d;
+  --info-color: #13c2c2;
+
+  // 中性色
+  --gray-1: #ffffff;
+  --gray-2: #fafafa;
+  --gray-3: #f5f5f5;
+  --gray-4: #f0f0f0;
+  --gray-5: #d9d9d9;
+  --gray-6: #bfbfbf;
+  --gray-7: #8c8c8c;
+  --gray-8: #595959;
+  --gray-9: #262626;
+  --gray-10: #000000;
+
+  // 语义化颜色
+  --text-primary: #262626;
+  --text-secondary: #8c8c8c;
+  --text-tertiary: #bfbfbf;
+  --text-inverse: #ffffff;
+
+  // 背景色
+  --bg-body: #f0f2f5;
+  --bg-component: #ffffff;
+  --bg-hover: #fafafa;
+  --bg-active: #f5f5f5;
+
+  // 边框
+  --border-color-base: #d9d9d9;
+  --border-color-split: #f0f0f0;
+  --border-radius-sm: 4px;
+  --border-radius-base: 8px;
+  --border-radius-lg: 12px;
+
+  // 阴影系统
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  // 布局尺寸
+  --header-height: 60px;
+  --sidebar-width: 220px;
+  --sidebar-width-collapsed: 64px;
+
+  // 侧边栏配色
+  --sidebar-bg: linear-gradient(180deg, #001529 0%, #002140 100%);
+  --sidebar-text: #e6e6e6;
+  --sidebar-text-hover: #ffffff;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-item-active: var(--primary-color);
+
+  // 间距系统 (4px基准)
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+
+  // 过渡动画
+  --transition-fast: 0.2s;
+  --transition-base: 0.3s;
+  --transition-slow: 0.5s;
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+// ============================================
+// 全局重置
+// ============================================
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5715;
+  overflow-x: hidden;
+}
+
+// ============================================
+// 滚动条美化
+// ============================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-5);
+  border-radius: 4px;
+  transition: background var(--transition-base);
+
+  &:hover {
+    background: var(--gray-6);
+  }
+}
+
+// ============================================
+// Element Plus 全局覆盖
+// ============================================
+
+.el-button {
+  transition: all var(--transition-fast) var(--ease-in-out);
+  border-radius: var(--border-radius-sm);
+  font-weight: 500;
+
+  &--primary {
+    --el-button-bg-color: var(--primary-color);
+    --el-button-border-color: var(--primary-color);
+    --el-button-hover-bg-color: var(--primary-light);
+    --el-button-hover-border-color: var(--primary-light);
+    --el-button-active-bg-color: var(--primary-dark);
+    --el-button-active-border-color: var(--primary-dark);
+    box-shadow: 0 2px 4px rgba(45, 140, 240, 0.2);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(45, 140, 240, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.el-card {
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-base) var(--ease-in-out);
+
+  &:hover {
+    box-shadow: var(--shadow-base);
+  }
+}
+
+.el-input__wrapper {
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast) var(--ease-in-out);
+
+  &:hover {
+    box-shadow: 0 0 0 1px var(--primary-color) inset;
+  }
+}
+
+.el-table {
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+
+  th {
+    background: var(--gray-2);
+    font-weight: 600;
+  }
+
+  tbody tr {
+    transition: background var(--transition-fast);
+
+    &:hover {
+      background: var(--bg-hover);
+    }
+  }
+}
+
+.el-menu {
+  border-right: none;
+}
+
+.el-dialog {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+// ============================================
+// 全局工具类
+// ============================================
+
+.card {
+  background: var(--bg-component);
+  border-radius: var(--border-radius-base);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  transition: box-shadow var(--transition-base) var(--ease-in-out);
+
+  &:hover {
+    box-shadow: var(--shadow-base);
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+// ============================================
+// 页面过渡动画
+// ============================================
+
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: all var(--transition-slow) var(--ease-in-out);
+}
+
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+// 淡入淡出
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-base) var(--ease-in-out);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// ============================================
+// 响应式断点
+// ============================================
+
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 768px) and (max-width: 991px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 992px) {
+    @content;
+  }
+}
